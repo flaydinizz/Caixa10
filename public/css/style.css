@@ -1,0 +1,188 @@
+:root {
+    --primary: #2ecc71;
+    --danger: #e74c3c;
+    --dark: #2c3e50;
+    --light: #f4f7f6;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Login Card */
+.login-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover { opacity: 0.9; }
+
+/* Dashboard */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.insight-card {
+    background: #e8f8f0;
+    color: #1e7e34;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card.full { grid-column: 1 / span 2; }
+.positive { color: var(--primary); font-weight: bold; }
+.negative { color: var(--danger); font-weight: bold; }
+
+.btn-add {
+    background: var(--dark);
+    margin-top: 20px;
+}
+
+/* Modais */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%; max-width: 450px;
+}
+
+/* Tabs e Filtros */
+.tabs { display: flex; gap: 10px; margin: 20px 0; }
+.tab-btn {
+    background: none; border: 1px solid #ddd;
+    padding: 8px 15px; border-radius: 20px; cursor: pointer;
+}
+.tab-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+
+.filter-section { display: flex; gap: 10px; margin-bottom: 15px; }
+.search-input { flex-grow: 1; }
+
+/* Setas e Cards */
+.value-row { display: flex; align-items: center; gap: 10px; }
+.arrow { font-size: 1.2rem; }
+.arrow.positive { color: var(--primary); }
+.arrow.negative { color: var(--danger); }
+
+/* Metas */
+.progress-bar {
+    background: #eee; height: 10px; border-radius: 5px; margin: 10px 0;
+}
+.progress-fill { background: var(--primary); height: 100%; border-radius: 5px; }
+
+
+/* Header e Nav */
+.nav-actions { display: flex; align-items: center; gap: 15px; }
+.nav-link, .logout-btn {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.nav-link:hover { color: var(--primary); }
+.logout-btn { color: var(--danger); }
+
+/* Melhoria no Modal e Inputs */
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.input-prefix {
+    position: absolute;
+    left: 12px;
+    color: #888;
+    font-weight: bold;
+}
+.input-with-prefix { padding-left: 40px !important; }
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical; /* Permite apenas redimensionar altura */
+    min-height: 80px;
+    font-family: inherit;
+}
+
+/* Metas e Cards */
+.meta-card {
+    position: relative;
+    margin-bottom: 15px;
+}
+.btn-delete {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 0.8rem;
+    float: right;
+}

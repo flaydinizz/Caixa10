@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa10 - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login-container">
+    <h2>Caixa10</h2>
+    <p>Acesse sua conta</p>
+    <input type="text" id="username" placeholder="Usuário (adm)">
+    <input type="password" id="password" placeholder="Senha (123)">
+    <button onclick="login()">Entrar</button>
+    <p id="error-msg" style="color: red; display: none; margin-top: 10px;"></p>
+</div>
+
+<script>
+    async function login() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-msg');
+
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+            window.location.href = '/dashboard';
+        } else {
+            errorMsg.innerText = data.message;
+            errorMsg.style.display = 'block';
+        }
+    }
+</script>
+</body>
+</html>

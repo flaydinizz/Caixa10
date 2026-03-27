@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa10 - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/main.js"></script>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <header class="header">
+        <div>
+            <h1>Caixa10</h1>
+            <p>Olá, <strong>Flaybson Diniz</strong></p> </div>
+        <div class="nav-actions">
+            <a href="/metas" class="nav-link">Metas</a>
+            <button class="btn-primary" onclick="toggleModal('modal-lancamento')">+ Novo Lançamento</button>
+            <a href="/logout" class="logout-btn">Sair</a>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="card">
+            <small>Receitas</small>
+            <div class="value-row">
+                <h3 class="positive">R$ 5.000</h3>
+                <span class="arrow positive">↑</span> </div>
+        </div>
+        <div class="card">
+            <small>Despesas</small>
+            <div class="value-row">
+                <h3 class="negative">R$ 2.100</h3>
+                <span class="arrow negative">↑</span> </div>
+        </div>
+        <div class="card full">
+            <small>Saldo Total Guardado</small>
+            <h2 class="balance">R$ 2.900,00</h2>
+        </div>
+    </div>
+
+    <div class="filter-section">
+        <input type="text" placeholder="Buscar lançamentos..." class="search-input">
+        <select class="category-select">
+            <option value="">Todas as categorias</option>
+            <option value="alimentacao">Alimentação</option>
+            <option value="transporte">Transporte</option>
+        </select>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterTab('todos')">Todos</button>
+        <button class="tab-btn" onclick="filterTab('receita')">Receita</button>
+        <button class="tab-btn" onclick="filterTab('despesa')">Despesas</button>
+    </div>
+
+    <div class="transactions-list" id="transactions-container">
+        <div class="transaction-item">
+            <span>Aluguel</span>
+            <span class="negative">- R$ 1.200</span>
+        </div>
+    </div>
+</div>
+
+<div id="modal-lancamento" class="modal">
+    <div class="modal-content">
+        <h3>+ Novo Lançamento</h3>
+        <form id="form-lancamento">
+            <label>Tipo</label>
+            <select id="tipo" required>
+                <option value="receita">Entrada</option>
+                <option value="despesa">Despesa</option>
+            </select>
+
+            <input type="text" placeholder="Descrição (ex: Mercado)" required>
+            <div class="input-container">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="valor" class="input-with-prefix" placeholder="0,00" step="0.01" required>
+            </div>
+            <input type="date" required>
+
+            <div class="input-group">
+                <select id="categoria-select">
+                    <option value="geral">Geral</option>
+                </select>
+                <button type="button" class="btn-small" onclick="addPrompt('categoria')">+ Nova</button>
+            </div>
+
+            <div class="input-group">
+                <select id="conta-select">
+                    <option value="nubank">Cartão Nubank</option>
+                </select>
+                <button type="button" class="btn-small" onclick="addPrompt('conta')">+ Nova</button>
+            </div>
+
+            <textarea placeholder="Observações sobre o gasto..."></textarea>
+
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" onclick="toggleModal('modal-lancamento')">Cancelar</button>
+                <button type="submit" class="btn-primary">Criar</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

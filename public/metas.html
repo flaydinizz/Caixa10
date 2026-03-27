@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="/css/style.css">
+
+<div class="dashboard-wrapper">
+  <header class="header">
+    <h1>Metas</h1>
+    <div class="nav-actions">
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <button class="btn-primary" onclick="toggleModal('modal-meta')">+ Nova Meta</button>
+    </div>
+  </header>
+
+  <div id="metas-grid" class="metas-grid">
+  </div>
+</div>
+
+<div id="modal-meta" class="modal">
+  <div class="modal-content">
+    <h3>Nova Meta</h3>
+    <form onsubmit="salvarMeta(event)">
+      <input type="text" id="meta-nome" placeholder="Nome da Meta" required>
+      <input type="number" id="meta-alvo" placeholder="Valor Alvo" required>
+      <input type="number" id="meta-atual" placeholder="Valor Atual" required>
+      <input type="date" id="meta-prazo" required>
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" onclick="toggleModal('modal-meta')">Cancelar</button>
+        <button type="submit" class="btn-primary">Criar Meta</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/main.js"></script>
